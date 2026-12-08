@@ -59,9 +59,8 @@ named patterns, separated by ``|`` and terminated with a semicolon:
 
 .. note::
 
-   Braces ``{ }`` are reserved for embedded target-language code. A token
-   production that has no embedded action therefore contains no braces; it
-   ends with a semicolon.
+   Braces ``{ }`` are reserved for embedded code. A token production that has
+   no embedded action therefore contains no braces; it ends with a semicolon.
 
 Regular-expression syntax
 -------------------------

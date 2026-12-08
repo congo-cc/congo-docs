@@ -2,8 +2,10 @@ Target Language Guide
 =====================
 
 CongoCC generates parsers in Java, Python, C#, and Rust from a single
-grammar; the main differences are the language of any injected code and
-the runtime. This guide centralizes everything target-specific.
+grammar. The code embedded in a grammar is written in Java whichever target
+you choose, and the other targets translate it, so the main differences are
+how much of that code each target can translate, the generated code, and the
+runtime. This guide centralizes everything target-specific.
 
 .. toctree::
    :maxdepth: 1

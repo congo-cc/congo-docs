@@ -2,8 +2,9 @@ C#
 ==
 
 CongoCC generates a ready-to-build C# project from the same grammar used for any
-other target, provided the grammar's embedded code (if any) is C# or is guarded
-for C# (:doc:`injected-code`).
+other target. Code embedded in the grammar is written in Java, and CongoCC
+translates it to C#, but not all Java can be translated: :doc:`injected-code`
+describes the limits and how to give the C# target code of its own.
 
 Output layout
 -------------
@@ -22,14 +23,18 @@ sources:
    ├── Tokens.cs
    └── Utils.cs
 
-The generated code uses the full ``PARSER_PACKAGE`` as its namespace.
+The generated code uses the full ``PARSER_PACKAGE`` as its namespace. To use a
+different namespace, set the ``cs.package`` preprocessor symbol with ``-p``:
+with ``-p cs.package=Demo.Lang``, the namespace is ``Demo.Lang`` and the
+project file is ``Demo.Lang.csproj``, so the assembly that it builds is
+``Demo.Lang.dll``. The directory name still comes from ``PARSER_PACKAGE``.
 
 Using the parser
 ----------------
 
 The API follows C# conventions: a constructor taking the input, production
-methods that are ``Parse``-prefixed and PascalCase, and ``RootNode`` as a
-property rather than a method:
+methods named ``Parse`` followed by the production's name, and ``RootNode`` as
+a property rather than a method:
 
 .. code-block:: csharp
 
@@ -38,15 +43,6 @@ property rather than a method:
    Node root = parser.RootNode;
 
 ``ParseException`` derives from ``System.Exception``.
-
-The preprocessor on the C# target
-----------------------------------
-
-CongoCC's own grammar preprocessor (``#if`` and friends,
-:doc:`/docs/reference/grammar-file`) works for every target, but when generating
-C# its ``#define`` and ``#undef`` directives must appear **before the first real
-token of the grammar file**, matching C#'s own rule for those directives. Place
-any such definitions at the very top.
 
 Runtime
 -------

@@ -38,6 +38,16 @@ Command-line flags
 ``-q``
    Request quieter output.
 
+``-rust-allow-stubs``
+   With ``-lang rust`` only: replace grammar Java code that the Rust target
+   cannot translate, and that affects parsing, with stubs reported as
+   warnings, instead of reporting errors and exiting with status 1. The
+   generated parser may then behave differently from the Java parser. With
+   any other target the flag is ignored, with a notice. See
+   :ref:`rust-allow-stubs`.
+
+   .. versionadded:: 2026-11-30
+
 Flags may be written with one or two leading dashes. An unrecognized flag is
 reported and ignored rather than treated as an error. The old ``-jdk`` flag has
 been removed; if present it is ignored with a notice.

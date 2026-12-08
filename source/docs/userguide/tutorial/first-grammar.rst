@@ -61,9 +61,9 @@ Even this small file shows the major parts of a CongoCC grammar:
 
 .. note::
 
-   Braces ``{ }`` are reserved for embedded target-language code. Because this
-   grammar has none, there are no braces in it — token and production rules end
-   with a semicolon.
+   Braces ``{ }`` are reserved for embedded code. Because this grammar has
+   none, there are no braces in it — token and production rules end with a
+   semicolon.
 
 Generating the parser
 ---------------------

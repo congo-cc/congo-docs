@@ -3,9 +3,10 @@ Overview
 
 CongoCC generates parsers in **Java, Python, C#, and Rust** from a single
 grammar. The grammar language, the parsing behavior, and the shape of the syntax
-tree are the same whichever target you choose; what changes is the language of
-any code you embed, the layout and naming of the generated output, and how you
-build and run it. This guide covers those differences.
+tree are the same whichever target you choose, and so is the language of the
+code you embed in the grammar, which is Java. What changes is how much of that
+code is translated for the target, the layout and naming of the generated
+output, and how you build and run it. This guide covers those differences.
 
 Choosing a target
 ------------------
@@ -18,10 +19,14 @@ The ``-lang`` flag selects the target; Java is the default:
    $ java -jar congocc.jar -lang csharp  MyGrammar.ccc
    $ java -jar congocc.jar -lang rust -d my-parser MyGrammar.ccc
 
-The same grammar can be generated for every target, *provided it contains no
-embedded target-language code*. Embedded actions and ``INJECT`` blocks are
-written in one language and must be ported or guarded to support others — see
-:doc:`injected-code`.
+The same grammar can be generated for every target. Its embedded code, such as
+code actions and ``INJECT`` blocks, is written in Java: the Java target uses it
+as written, and the other targets translate it. Each translation has limits,
+the Rust target's being the narrowest, so a grammar with much embedded code may
+need some of it written separately for a target, for example in a raw code
+block that only that target uses, such as ``{R% … %}`` for Rust.
+:doc:`injected-code` describes the limits and the ways to give a target code
+of its own.
 
 What differs between targets
 ----------------------------
@@ -44,7 +49,7 @@ noticeably different output:
    * - Python
      - a package, ``langparser/`` (``*.py`` modules)
      - ``parser.parse_NumberList()``
-     - ``parser.root_node()``
+     - ``parser.root_node``
    * - C#
      - a project, ``cs-langparser/`` (with a ``.csproj``)
      - ``parser.ParseNumberList()``
@@ -54,10 +59,10 @@ noticeably different output:
      - ``Parser::parse(input, Some("name"))``
      - ``ast.root()``
 
-The conventions follow each language: production methods are bare in Java,
-``parse_``-prefixed and snake_case in Python, ``Parse``-prefixed and PascalCase
-in C#, and folded into a single ``Parser::parse`` entry point for Rust's
-arena-based AST.
+Production methods are named after their productions: Java uses the
+production's name unchanged, Python adds a ``parse_`` prefix, and C# adds a
+``Parse`` prefix, while Rust folds them into a single ``Parser::parse`` entry
+point for its arena-based AST.
 
 Self-contained output
 ---------------------
