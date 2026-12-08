@@ -94,8 +94,22 @@ Directive           Meaning
 ``#undef`` *NAME*   remove a symbol
 ==================  ===================================================
 
-A condition is a symbol name, optionally negated with ``!``. A symbol is true
-when it is defined.
+A condition can be:
+
+- a symbol name, which is true when the symbol is defined, whatever its value;
+- ``true`` or ``false``;
+- a comparison of a symbol's value with an identifier: ``FLAVOR == vanilla`` is
+  true when ``FLAVOR`` has the value ``vanilla``, as ``-p FLAVOR=vanilla``
+  gives it, and ``FLAVOR != vanilla`` is the opposite. The value must be
+  written as an identifier, so ``VERSION == 2`` stops generation with an error;
+- conditions combined with ``!`` (not), ``&&`` (and), ``||`` (or), and
+  parentheses. ``!`` binds most tightly, then ``&&``, then ``||``.
+
+Two details of comparisons can be surprising. A comparison binds more loosely
+than ``&&`` and ``||``, so put it in parentheses when you combine it with them:
+``(FLAVOR == vanilla) || DEBUG`` tests both, but ``FLAVOR == vanilla || DEBUG``
+ignores ``DEBUG``. And ``FLAVOR == vanilla`` is also true when ``FLAVOR`` is not
+defined at all, so write ``FLAVOR && (FLAVOR == vanilla)`` if it might not be.
 
 Two sources supply symbols. The **target language** is always available as a
 predefined symbol — exactly one of ``__java__``, ``__python__``, ``__csharp__``,
@@ -123,5 +137,6 @@ tokens; generated with ``-p EXTRA`` it additionally has ``B``.
 
 .. note::
 
-   For the C# target, ``#define`` and ``#undef`` are only allowed before the
-   first real token of the file, matching C#'s own rule.
+   Unlike in C#, ``#define`` and ``#undef`` can appear anywhere in a grammar
+   file, whatever the target. Each one affects only the lines after it; an
+   ``#undef`` can also remove a symbol passed with ``-p``.

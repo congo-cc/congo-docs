@@ -70,7 +70,8 @@ arguments:
 Embedded code and actions
 -------------------------
 
-Braces enclose **embedded code** written in the target language. Two types of code
+Braces enclose **embedded code**, which is written in Java whichever language
+you generate (:doc:`/docs/targets/injected-code`). Two types of code
 embeddings are defined based on their position: a *declaration prologue* 
 immediately after the colon, holding local
 declarations for the production, and *actions* interspersed in the expansion,
@@ -109,11 +110,15 @@ return type, the generated method returns a value, so a caller can write:
 
 .. note::
 
-   Embedded code ties a grammar to one target language. A grammar that uses
-   Java actions like the one above generates a working parser only for Java. To
-   keep a grammar usable across all four target languages, avoid embedding
-   target-language code in productions, or provide per-language variants; see the
-   :doc:`Target Language Guide </docs/targets/targets>`.
+   Only the Java target can run these actions as written, because they call
+   ``Integer.parseInt()``, a method of the Java class library. The other
+   targets translate embedded Java code, but not calls such as this one: the
+   Python parser stops with a ``NameError`` when it reaches the first action,
+   the generated C# code does not compile, and the Rust target warns that it
+   cannot translate the actions and leaves them out. To keep a grammar usable
+   for all four targets, keep its embedded code within what every target can
+   translate, or give each target its own version of the code; see
+   :doc:`/docs/targets/injected-code`.
 
 Full declaration syntax
 -----------------------

@@ -2,8 +2,10 @@ Python
 ======
 
 CongoCC generates a self-contained Python package from the same grammar used for
-any other target, provided the grammar's embedded code (if any) is Python or is
-guarded for Python (:doc:`injected-code`).
+any other target. Code embedded in the grammar is written in Java, and CongoCC
+translates it to Python, but not all Java can be translated:
+:doc:`injected-code` describes the limits and how to give the Python target
+code of its own.
 
 Output layout
 -------------
@@ -29,9 +31,9 @@ Using the parser
 ----------------
 
 The API mirrors the language-neutral contract
-(:doc:`/docs/reference/generated-api`) with Python naming — production methods
-are ``parse_``-prefixed and snake_case, and the root accessor is
-``root_node()``:
+(:doc:`/docs/reference/generated-api`) with Python naming — each production
+method is named ``parse_`` followed by the production's name, and the root node
+is the ``root_node`` property:
 
 .. code-block:: python
 
@@ -39,7 +41,7 @@ are ``parse_``-prefixed and snake_case, and the root accessor is
 
    parser = Parser(input)
    parser.parse_NumberList()
-   root = parser.root_node()
+   root = parser.root_node
 
 ``TokenType`` is a Python ``enum``, and ``ParseException`` is an ordinary
 ``Exception`` subclass.

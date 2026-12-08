@@ -115,17 +115,32 @@ separate setting to enable it. (These hooks subsume the legacy
 Injected code and target languages
 ----------------------------------
 
-Injected code is written in the target language, so an injection ties the
-grammar to that language. To keep a grammar usable for several targets, guard
-language-specific injections with the preprocessor —
+Injected code is written in Java, whichever language you generate. The Java
+target uses it as written, and the other targets translate it:
+
+- The **Python** and **C#** targets translate the members injected into node
+  classes, the parser, the lexer, and the base token class, renaming methods
+  to follow each language's conventions. They leave out the members injected
+  into ``Node``, into the base node class, and into the classes of token
+  types, except those named in ``EXTRA_TOKENS``, without reporting it.
+- The **Rust** target translates the members injected into the parser and the
+  lexer, but only a subset of Java, and reports the code that it cannot
+  translate. Members injected into node classes are kept as comments in the
+  generated ``inject.rs`` file, to be ported to Rust by hand, and members
+  injected into any other class are left out.
+
+To give one target different code, guard the injection with the preprocessor,
+which defines one of the symbols ``__java__``, ``__python__``, ``__csharp__``,
+and ``__rust__`` according to the target:
 
 .. code-block:: ccc
 
-   #if __java__
-   INJECT PARSER_CLASS : { /* Java-specific members */ }
+   #if __rust__
+   INJECT PARSER_CLASS : { /* members that the Rust target can translate */ }
+   #else
+   INJECT PARSER_CLASS : { /* members for the other targets */ }
    #endif
 
-— or keep injected code out of the grammar entirely. The
-:doc:`Target Language Guide </docs/targets/targets>` covers how injected code
-differs across Java, Python, C#, and Rust, including the generated stub files
-that mark where handwritten Rust belongs.
+:doc:`/docs/targets/injected-code` covers each target's handling of embedded
+code in detail, including what the translations cannot handle and how to port
+node-class code to Rust.

@@ -51,6 +51,9 @@ followed by its usage message:
     -p                Define one or more comma-separated (no spaces) symbols to
                       pass to the preprocessor.
     -q                Quieter output
+    -rust-allow-stubs With -lang rust, replace Java code that cannot be translated to Rust and
+                      that affects parsing by stubs (reported as warnings) instead of errors.
+                      The generated parser may then behave differently from the Java parser.
 
 The first banner line reports the build date of your JAR, which is handy for
 checking whether you are running the most recent version:
